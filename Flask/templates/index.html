@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --border: #1e1e2e;
+            --accent: #e05c5c;
+            --accent-dim: rgba(224, 92, 92, 0.12);
+            --text: #e8e8f0;
+            --text-muted: #6b6b80;
+            --success: #4caf82;
+            --success-dim: rgba(76, 175, 130, 0.12);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeDown 0.6s ease;
+        }
+
+        .pulse-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .pulse-icon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 12px rgba(224, 92, 92, 0.5));
+        }
+
+        .pulse-line {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawLine 1.5s ease forwards 0.3s;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .field {
+            position: relative;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+
+        input[type="number"]:focus + .field-glow {
+            opacity: 1;
+        }
+
+        .hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 1.5rem 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="pulse-icon">
+                <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polyline class="pulse-line" points="0,30 15,30 22,10 30,50 38,20 46,40 54,30 80,30"
+                        stroke="#e05c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+            </div>
+            <h1>Heart Disease Prediction</h1>
+            <p class="subtitle">پیش‌بینی بیماری قلبی با هوش مصنوعی</p>
+        </div>
+
+        <div class="form-card">
+            <form action="/prdeict_from" method="POST">
+
+                <div class="section-label">اطلاعات پایه</div>
+                <div class="grid">
+                    <div class="field">
+                        <label>Age — سن</label>
+                        <input type="number" name="age" placeholder="مثال: 55" min="1" max="120" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Sex — جنسیت</label>
+                        <input type="number" name="sex" placeholder="0 = زن  |  1 = مرد" min="0" max="1" required>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-label">اطلاعات قلبی</div>
+
+                <div class="grid">
+                    <div class="field">
+                        <label>CP — نوع درد سینه</label>
+                        <input type="number" name="cp" placeholder="0 تا 3" min="0" max="3" required>
+                        <p class="hint">0 = بدون درد  |  3 = شدید</p>
+                    </div>
+
+                    <div class="field">
+                        <label>Trestbps — فشار خون</label>
+                        <input type="number" name="trestbps" placeholder="مثال: 130" required>
+                        <p class="hint">mm Hg</p>
+                    </div>
+
+                    <div class="field">
+                        <label>Chol — کلسترول</label>
+                        <input type="number" name="chol" placeholder="مثال: 240" required>
+                        <p class="hint">mg/dl</p>
+                    </div>
+
+                    <div class="field">
+                        <label>Thalach — ضربان قلب</label>
+                        <input type="number" name="thalach" placeholder="مثال: 150" required>
+                        <p class="hint">بیشترین ضربان قلب</p>
+                    </div>
+
+                    <div class="field">
+                        <label>Exang — درد هنگام ورزش</label>
+                        <input type="number" name="exang" placeholder="0 یا 1" min="0" max="1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Oldpeak — افت ST</label>
+                        <input type="number" name="oldpeak" placeholder="مثال: 1.5" step="0.1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Slope — شیب ST</label>
+                        <input type="number" name="slope" placeholder="0 تا 2" min="0" max="2" required>
+                    </div>
+
+                    <div class="field">
+                        <label>CA — تعداد رگ</label>
+                        <input type="number" name="ca" placeholder="0 تا 3" min="0" max="3" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Thal — نوع تالاسمی</label>
+                        <input type="number" name="thal" placeholder="0 تا 3" min="0" max="3" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">پیش‌بینی کن →</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
